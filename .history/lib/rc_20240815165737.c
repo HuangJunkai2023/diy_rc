@@ -1,0 +1,64 @@
+#include "nrf24l01.h"
+#include "tjc_usart_hmi.h"
+#include "rc.h"
+
+uint8_t send_data[30];
+
+
+void RC_init(){
+    while(NRF24L01_Check())
+	{
+		//printf("检测不到NRF24L01无线模块，请检查硬件连接\r\n"); 
+        //HMI_send_string();
+ 		HAL_Delay(1000);
+	}
+    //printf("NRF24L01无线模块硬件连接正常\r\n");
+	NRF24L01_TX_Mode();//设置为发送模式
+
+}
+
+void RC_key_scan(){
+    send_data[0] = HAL_GPIO_ReadPin(KEY_R_L_PORT,KEY_R_L_PIN);
+    send_data[1] = HAL_GPIO_ReadPin(KEY_R_R_PORT,KEY_R_R_PIN);
+    send_data[2] = HAL_GPIO_ReadPin(KEY_R_U_PORT,KEY_R_U_PIN);
+    send_data[3] = HAL_GPIO_ReadPin(KEY_R_D_PORT,KEY_R_D_PIN);
+
+    send_data[4] = HAL_GPIO_ReadPin(KEY_L_L_PORT,KEY_L_L_PIN);
+    send_data[5] = HAL_GPIO_ReadPin(KEY_L_R_PORT,KEY_L_R_PIN);
+    send_data[6] = HAL_GPIO_ReadPin(KEY_L_U_PORT,KEY_L_U_PIN);
+    send_data[7] = HAL_GPIO_ReadPin(KEY_L_D_PORT,KEY_L_D_PIN);
+
+
+    send_data[8] = HAL_GPIO_ReadPin(KEY_R_1_PORT,KEY_R_1_PIN);
+    send_data[9] = HAL_GPIO_ReadPin(KEY_R_2_PORT,KEY_R_2_PIN);
+    send_data[10] = HAL_GPIO_ReadPin(KEY_L_1_PORT,KEY_L_1_PIN);
+    send_data[11] = HAL_GPIO_ReadPin(KEY_L_2_PORT,KEY_L_2_PIN);
+
+    send_data[12] = HAL_GPIO_ReadPin(SW_R_1_PORT,SW_R_1_PIN);
+    send_data[13] = HAL_GPIO_ReadPin(SW_R_2_PORT,SW_R_2_PIN);
+    send_data[14] = HAL_GPIO_ReadPin(SW_L_1_PORT,SW_L_1_PIN);
+    send_data[15] = HAL_GPIO_ReadPin(SW_L_2_PORT,SW_L_2_PIN);
+}
+
+void RC_adc_scan(){
+
+}
+
+void RC_send(){
+    if(NRF24L01_TxPacket(send_data)==TX_OK)
+    {
+      //printf("NRF24L01无线模块数据发送成功：%s\r\n",Send_Out);
+    }
+    else
+    {
+      //printf("NRF24L01无线模块数据发送失败\r\n");
+    } 
+}
+
+void RC_dispaly(){
+
+}
+
+void RC_Pack(){
+    RC_key_scan
+}
