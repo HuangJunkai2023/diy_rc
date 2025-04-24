@@ -22,8 +22,6 @@
 "diy_rc\stm32f1xx_hal_flash_ex.o"
 "diy_rc\stm32f1xx_hal_exti.o"
 "diy_rc\stm32f1xx_hal_spi.o"
-"diy_rc\stm32f1xx_hal_tim.o"
-"diy_rc\stm32f1xx_hal_tim_ex.o"
 "diy_rc\stm32f1xx_hal_uart.o"
 "diy_rc\system_stm32f1xx.o"
 "diy_rc\nrf24l01.o"

@@ -461,11 +461,11 @@ ARM Macro Assembler    Page 8
 
 Command Line: --debug --xref --diag_suppress=9931 --cpu=Cortex-M3 --apcs=interw
 ork --depend=diy_rc\startup_stm32f103xb.d -odiy_rc\startup_stm32f103xb.o -I.\RT
-E\_diy_rc -IC:\Users\44282\AppData\Local\Arm\Packs\ARM\CMSIS\6.0.0\CMSIS\Core\I
+E\_diy_rc -IC:\Users\44282\AppData\Local\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS\Core\I
 nclude -IC:\Users\44282\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device
-\Include --predefine="__MICROLIB SETA 1" --predefine="__UVISION_VERSION SETA 53
-9" --predefine="_RTE_ SETA 1" --predefine="STM32F10X_MD SETA 1" --predefine="_R
-TE_ SETA 1" --list=startup_stm32f103xb.lst startup_stm32f103xb.s
+\Include --predefine="__MICROLIB SETA 1" --predefine="__UVISION_VERSION SETA 54
+0" --predefine="STM32F10X_MD SETA 1" --predefine="_RTE_ SETA 1" --list=startup_
+stm32f103xb.lst startup_stm32f103xb.s
 
 
 

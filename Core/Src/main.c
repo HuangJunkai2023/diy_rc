@@ -106,6 +106,7 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
     RC_Pack();
+    HAL_Delay(1);
   }
   /* USER CODE END 3 */
 }
